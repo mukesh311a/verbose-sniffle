@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Parking - Secure Your Spot</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <div class="logo">
+                <span class="icon">🅿️</span>
+                <h1>ParkGuard<span>.ai</span></h1>
+            </div>
+        </header>
+
+        <section id="spot-info" class="card glass">
+            <div class="card-header">
+                <span class="badge">Live Monitoring</span>
+                <h2 id="spot-number">Spot #---</h2>
+            </div>
+
+            <div class="status-indicator">
+                <div class="pulse"></div>
+                <span id="status-text">Detecting status...</span>
+            </div>
+
+            <div class="car-details">
+                <p class="label">Authorized Vehicle</p>
+                <h3 id="authorized-plate">ABC-1234</h3>
+            </div>
+        </section>
+
+        <section class="actions">
+            <button id="arrival-btn" class="btn arrival-btn">
+                <span class="icon">🚗</span>
+                Check-in (Car Arrived)
+            </button>
+            <p class="helper-text">Scan & Click when you arrive to notify the owner.</p>
+
+            <div class="divider"><span>OR</span></div>
+
+            <button id="report-btn" class="btn report-btn">
+                <span class="icon">⚠️</span>
+                Report Wrong Car
+            </button>
+            <p class="helper-text">If someone else is in your spot.</p>
+        </section>
+
+        <div id="notification-modal" class="modal hidden">
+            <div class="modal-content glass">
+                <div class="success-icon">✅</div>
+                <h2>Alert Sent!</h2>
+                <p>The owner has been notified of the unauthorized vehicle at <strong>Spot <span
+                            id="alert-spot">---</span></strong>.</p>
+                <button id="close-modal" class="btn secondary-btn">Done</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
