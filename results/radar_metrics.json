@@ -1,0 +1,46 @@
+{
+    "labels": [
+        "Test Accuracy",
+        "Privacy Security",
+        "Robustness",
+        "Comm. Efficiency",
+        "Client Comp. Speed"
+    ],
+    "data": {
+        "Vanilla FedAvg": [
+            8.5,
+            1.0,
+            4.0,
+            7.0,
+            10.0
+        ],
+        "FedProx": [
+            8.6,
+            1.0,
+            7.0,
+            6.0,
+            8.0
+        ],
+        "SCAFFOLD": [
+            8.8,
+            1.0,
+            6.0,
+            8.0,
+            7.0
+        ],
+        "DP-FedAvg": [
+            7.5,
+            9.0,
+            5.0,
+            3.0,
+            9.0
+        ],
+        "PQ-FL6G": [
+            8.9,
+            9.8,
+            9.0,
+            7.0,
+            6.0
+        ]
+    }
+}

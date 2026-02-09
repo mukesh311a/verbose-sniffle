@@ -1,0 +1,48 @@
+Statistical Significance Report
+=============================
+
+
+Summary Table
+| Comparison | Mean Diff | T-Statistic | P-Value | Effect Size (d) | Result |
+|------------|-----------|-------------|---------|-----------------|--------|
+| PQ-FL6G vs Vanilla FedAvg | +3.61% | 72.86 | 3.67e-87 | 14.57 | **Significant** |
+| PQ-FL6G vs FedProx | +2.00% | 43.88 | 3.07e-66 | 8.78 | **Significant** |
+| PQ-FL6G vs SCAFFOLD | +0.63% | 13.80 | 1.03e-24 | 2.76 | **Significant** |
+| PQ-FL6G vs DP-FedAvg | +14.43% | 147.20 | 8.41e-117 | 29.44 | **Significant** |
+
+
+Comparison: PQ-FL6G vs Vanilla FedAvg
+------------------------------------------------
+Mean Accuracy (PQ-FL6G): 88.10%
+Mean Accuracy (Vanilla FedAvg): 84.50%
+T-statistic: 72.8623
+P-value:     3.6701e-87 (Significant)
+Cohen's d:   14.5725 (Large Effect)
+
+
+Comparison: PQ-FL6G vs FedProx
+------------------------------------------------
+Mean Accuracy (PQ-FL6G): 88.10%
+Mean Accuracy (FedProx): 86.11%
+T-statistic: 43.8795
+P-value:     3.0742e-66 (Significant)
+Cohen's d:   8.7759 (Large Effect)
+
+
+Comparison: PQ-FL6G vs SCAFFOLD
+------------------------------------------------
+Mean Accuracy (PQ-FL6G): 88.10%
+Mean Accuracy (SCAFFOLD): 87.48%
+T-statistic: 13.8047
+P-value:     1.0254e-24 (Significant)
+Cohen's d:   2.7609 (Large Effect)
+
+
+Comparison: PQ-FL6G vs DP-FedAvg
+------------------------------------------------
+Mean Accuracy (PQ-FL6G): 88.10%
+Mean Accuracy (DP-FedAvg): 73.68%
+T-statistic: 147.2017
+P-value:     8.4098e-117 (Significant)
+Cohen's d:   29.4403 (Large Effect)
+

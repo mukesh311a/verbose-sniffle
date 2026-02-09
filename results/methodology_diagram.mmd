@@ -1,0 +1,96 @@
+graph TB
+    %% Professional Research Styling - Explicit Title Nodes
+    
+    %% NODE CLASSES
+    classDef title fill:#ffffff,stroke:none,font-family:Arial,font-weight:bold,font-size:24px,color:#000000;
+    classDef client fill:#ffffff,stroke:#1565c0,stroke-width:3px,rx:12,ry:12,font-family:Arial,font-weight:bold,font-size:16px;
+    classDef security fill:#ffffff,stroke:#2e7d32,stroke-width:3px,rx:8,ry:8,font-family:Arial,font-weight:bold,font-size:14px,stroke-dasharray: 5 5;
+    classDef server fill:#ffffff,stroke:#e65100,stroke-width:3px,rx:12,ry:12,font-family:Arial,font-weight:bold,font-size:16px;
+    
+    %% Link Styling
+    linkStyle default stroke-width:4px,fill:none,stroke:black;
+
+    %% 50/50 Square Layout
+    %% Main Box Title Node
+    Main_Title["PQ-FL6G Secure Collaborative Framework"]:::title
+    
+    subgraph System_Boundary_Box [ ]
+        direction TB
+        
+        %% CLIENT SIDE
+        subgraph Client_Side_Box [ ]
+            direction TB
+            %% Explicit Title Node
+            Client_Title["📱 Client Side (IoT Service)"]:::title
+            
+            D[("💾 <b>Local Data D_k</b><br/>(Private Shards)")]:::client 
+            T["⚙️ <b>Local Training</b><br/>Min L(w; batch)<br/>(SGD Backprop)"]:::client
+            G["📉 <b>Raw Gradients</b><br/>g_k ∈ R^d"]:::client
+            
+            %% Invisible Links for Layout
+            Client_Title --- D
+            D --> T
+            T --> G
+            
+            subgraph Security_Module_Box [ ]
+                direction TB
+                %% Explicit Title Node
+                Sec_Title["🔒 PQ-FL6G Privacy Engine"]:::title
+                
+                C["✂️ <b>Step 1: Adaptive Clipping</b><br/>If ||g_k|| > C:<br/>w_clip = g_k /<br/>max(1, ||g_k||/C)"]:::security
+                
+                Noise["🎲 <b>Step 2: Distr. Noise</b><br/>n_k ~ N(0, σ²/S)<br/>(Global Noise Share)"]:::security
+                Mix["<b>Noisy Update</b><br/>w_noisy =<br/>w_clip + n_k"]:::security
+                
+                Mask["🎭 <b>Step 3: Secure Masking</b><br/>m_k = Σ PRG(s_kv)<br/> - Σ PRG(s_vk)<br/>(DH Key Exchange)"]:::security
+                Algo["<b>Masked Vector</b><br/>y_k = w_noisy<br/>+ m_k (mod q)"]:::security
+                
+                Enc["🔐 <b>Step 4: PQ Crypto</b><br/>Scheme: Ring-LWE<br/>C_k = Enc(pk_S, y_k)"]:::security
+                
+                %% Layout Links
+                Sec_Title --- G
+                G --> C
+                C --> Noise
+                Noise --> Mix
+                Mix --> Mask
+                Mask --> Algo
+                Algo --> Enc
+            end
+        end
+
+        Enc ==>|"📡 <b>Quantum-Secure 6G Uplink<br/>(TLS 1.3 + PQ)</b>"| Server_In
+
+        %% SERVER SIDE
+        subgraph Server_Side_Box [ ]
+            direction TB
+            %% Explicit Title Node
+            Server_Title["☁️ Edge/Cloud Aggregator"]:::title
+            
+            Server_In["📥 <b>Ingest Encrypted<br/>Packets C_k</b>"]:::server
+            
+            Agg["∑ <b>Step 5: Homomorphic Agg</b><br/>C_agg = Σ C_k<br/>(Operate on Cipher)"]:::server
+            Dec["🔓 <b>Step 6: Decryption</b><br/>y_agg =<br/>Dec(sk_S, C_agg)"]:::server
+            
+            Unmask["✨ <b>Step 7: Unmasking</b><br/>Theory: Σ m_k = 0<br/>Result: Σ(w_clip + n_k)"]:::server
+            Final["✅ <b>Global Update</b><br/>w_{t+1} = w_t - η *<br/>(Total_Clip + Total_Noise)<br/>/ N"]:::server
+            
+            %% Layout Links
+            Server_Title --- Server_In
+            Server_In --> Agg
+            Agg --> Dec
+            Dec --> Unmask
+            Unmask --> Final
+        end
+        
+        Final ==>|"🚀 <b>Broadcast Model</b>"| D
+    end
+    
+    %% EXPLICIT STYLING
+    %% Applying style to the box containers, not title nodes
+    style System_Boundary_Box fill:#ffffff,stroke:#000000,stroke-width:8px
+    style Client_Side_Box fill:#ffffff,stroke:#333333,stroke-width:4px
+    style Server_Side_Box fill:#ffffff,stroke:#333333,stroke-width:4px
+    style Security_Module_Box fill:#ffffff,stroke:#2e7d32,stroke-width:4px,stroke-dasharray: 5 5
+    
+    %% Link the Main Title to the box invisibly just to place it
+    Main_Title ~~~ System_Boundary_Box
